@@ -17,6 +17,8 @@ BASE = "https://architectgb.drimage.com"
 UPDATES = "/en/news/update"
 OFFICIAL = SOURCE / "official.json"
 ESC = html.escape
+SECTIONS = {"news": "Новости", "events": "Ивенты"}
+SITE_LINKS = {"news": False, "events": False}
 
 def get(path):
     request = Request(BASE + path, headers={"User-Agent": "ArchitectRU-News/1.0", "Accept-Language": "en"})
@@ -115,13 +117,15 @@ def article(post_id, patch):
     return md.renderer.render(output, md.options, {}), toc
 
 def layout(title, body, prefix=""):
+    extra = "".join(f'<a href="{prefix}{name}/">{label}</a>'
+                    for name, label in SECTIONS.items() if SITE_LINKS[name])
     return f"""<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{ESC(title)} · Architect RU</title><link rel="stylesheet" href="{prefix}news.css">
 <script defer src="{prefix}site.js"></script></head>
 <body><a class="skip" href="#main">К содержанию</a>
 <header><div class="wrap bar"><a class="brand" href="{prefix or './'}">ARCHITECT<span>RU</span></a>
-<nav aria-label="Навигация"><a href="{prefix or './'}">Патчи</a><a href="{prefix}coupons/">Промокоды</a><a href="{prefix}guide/">Гайд</a>
+<nav aria-label="Навигация"><a href="{prefix or './'}">Патчи</a>{extra}<a href="{prefix}coupons/">Промокоды</a><a href="{prefix}guide/">Гайд</a>
 <a href="https://boosty.to/littlegodyo">Русификатор</a></nav></div></header>
 {body}
 <footer class="wrap">Фанатский сайт Architect: Land of Exiles · Оригинальные материалы DRIMAGE</footer></body></html>
@@ -137,7 +141,75 @@ def card(post_id, patch, translated):
             f'<h2>{ESC(patch["title"])}</h2>{summary}'
             '<span class="read">Читать патч →</span></div></a></article>')
 
+def checked_media(path):
+    if not isinstance(path, str) or not path.startswith("media/"):
+        raise ValueError(f"Expected local media path: {path}")
+    if not (SITE / path).resolve().is_relative_to((SITE / "media").resolve()):
+        raise ValueError(f"Invalid media path: {path}")
+    if not (SITE / path).is_file():
+        raise ValueError(f"Missing media: {path}")
+
+
+def build_section(section, label, entries):
+    if not entries:
+        return
+    cards = []
+    for post_id, post in sorted(entries.items(), key=lambda entry: (entry[1]["date"], entry[0]), reverse=True):
+        if not post_id.isascii() or not post_id.isdigit():
+            raise ValueError(f"Invalid post ID: {post_id}")
+        original = post["source"]
+        source_pattern = (r"https://architectgb\.drimage\.com/en/news/[a-z_]+/"
+                          if section == "news" else
+                          r"https://architectgb\.drimage\.com/en/event/event/(?:ing|end)/view/")
+        if not re.fullmatch(source_pattern + post_id, original):
+            raise ValueError(f"Invalid source URL for {post_id}: {original}")
+        stamp = date.fromisoformat(post["date"]).strftime("%d.%m.%Y")
+        reviewed = post["reviewed_images"]
+        localized = post.get("localized_images", {})
+        images = post.get("images", {})
+        markdown = (SOURCE / f"{post_id}.md").read_text(encoding="utf-8-sig")
+        nodes = MarkdownIt("commonmark").enable("table").parse(markdown)
+        sources = set()
+        for index, node in enumerate(nodes):
+            children = node.children or []
+            pictures = [child for child in children if child.type == "image"]
+            if pictures:
+                if len(children) != 1 or index == 0 or nodes[index - 1].type != "paragraph_open":
+                    raise ValueError(f"Image must be in its own paragraph for {post_id}")
+                sources.add(pictures[0].attrGet("src"))
+        if sources - set(reviewed):
+            raise ValueError(f"Images missing review for {post_id}: {sources - set(reviewed)}")
+        for source in reviewed:
+            checked_media(localized.get(source) or images.get(source))
+        if post.get("cover"):
+            checked_media(post["cover"])
+            if post["cover"] not in (set(localized.values()) | set(images.values())):
+                raise ValueError(f"Cover needs review for {post_id}")
+        body, toc = article(post_id, post)
+        title = ESC(post["title"])
+        summary = ESC(post.get("summary", ""))
+        source_link = f'<p><a href="{ESC(original)}">Оригинал на сайте игры ↗</a></p>'
+        aside = (f'<aside aria-label="Содержание"><details open><summary>Содержание</summary>'
+                 f'<ol>{toc}</ol></details></aside>') if toc else ""
+        article_html = (f'<main id="main" class="wrap article"><p><a href="../">← {label}</a></p>'
+                        f'<p class="meta">{stamp}</p><h1>{title}</h1><p class="intro">{summary}</p>'
+                        f'{source_link}<div class="reading">{aside}<article class="story">{body}</article></div></main>')
+        target = SITE / section / post_id / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(layout(post["title"], article_html, "../../"), encoding="utf-8")
+        cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
+        cards.append(f'<article class="card"><a href="{post_id}/">{cover}<div><p class="meta">{stamp}</p>'
+                     f'<h2>{title}</h2><p>{summary}</p><span class="read">Читать →</span></div></a></article>')
+    archive = (f'<main id="main" class="wrap archive"><div class="heading"><h1>{label}</h1></div>'
+               f'<div class="cards">{"".join(cards)}</div></main>')
+    (SITE / section / "index.html").write_text(layout(label, archive, "../"), encoding="utf-8")
+
+
 def build(official, meta):
+    for section in SECTIONS:
+        SITE_LINKS[section] = bool(meta.get(section))
+    for section, label in SECTIONS.items():
+        build_section(section, label, meta.get(section, {}))
     patches = []
     for post_id, item in official.items():
         if not post_id.isascii() or not post_id.isdigit():

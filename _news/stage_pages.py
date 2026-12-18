@@ -33,12 +33,18 @@ def stage(output, legacy):
     for name in ("patches", "coupons", "media", "guide", "img"):
         copytree(name, output / name)
 
+    translated_pages = []
+    for section in ("news", "events"):
+        if (Path(section) / "index.html").is_file():
+            copytree(section, output / section)
+            translated_pages.extend((output / section).rglob("index.html"))
+
     guides = output / "guide"
     filenames = sorted(path for path in guides.glob("*.html") if path.name != "index.html")
     guide_links = {path.name: path.stem.removeprefix("guide-") + "/" for path in filenames}
     guide_destinations = {"index.html": "./", **guide_links}
     for path in (output / "index.html", *output.glob("patches/*/index.html"),
-                 output / "coupons/index.html", guides / "index.html", *filenames):
+                 output / "coupons/index.html", guides / "index.html", *filenames, *translated_pages):
         if path.name in guide_links:
             route = "/guide/" + guide_links[path.name]
         else:
