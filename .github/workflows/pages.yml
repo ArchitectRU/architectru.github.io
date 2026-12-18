@@ -15,6 +15,23 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  translation-queue:
+    if: github.repository == 'ArchitectRU/architectru.github.io'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r _news/requirements.txt
+      - name: Check official news and ongoing events
+        run: |
+          python _news/translation_queue.py --output translation-queue.md
+          cat translation-queue.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: translation-queue
+          path: translation-queue.md
   build:
     runs-on: ubuntu-latest
     steps:
