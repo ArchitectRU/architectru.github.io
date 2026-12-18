@@ -6,6 +6,7 @@ import json
 import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
 
 from markdown_it import MarkdownIt
@@ -66,12 +67,54 @@ def patch_links(page):
         found[post_id] = (path, label)
     return found
 
-def article(post_id, patch):
+def localized_link(href, routes):
+    if not href.startswith(("/", "https://", "http://")):
+        return href
+    parsed = urlsplit(urljoin(BASE, href))
+    if parsed.hostname not in {"architectgb.drimage.com", "architect.drimage.com"} or parsed.fragment:
+        return href
+    path = re.sub(r"^/(?:webview/)?(?:en|th|id|zh-cn|zh-tw)(?=/)", "", parsed.path, flags=re.I)
+    path = path.rstrip("/")
+    match = re.fullmatch(r"/news/[^/]+/(\d+)", path) or re.fullmatch(
+        r"/event/event/(?:ing|end)/view/(\d+)", path
+    )
+    if match:
+        target = routes.get(match[1])
+        return "../../" + target if target else href
+
+    params = parse_qs(parsed.query)
+    if path == "/info/guide":
+        guide_id = params.get("bpIdx", [""])[0]
+        if not guide_id and not parsed.query:
+            return "../../guide/"
+        if re.fullmatch(r"[0-9]+", guide_id) and (SITE / "guide" / f"guide-{guide_id}.html").is_file():
+            return f"../../guide/{guide_id}/"
+    if path == "/info/probability":
+        kind = params.get("type", [""])[0]
+        subkey = params.get("subKey", [""])[0].lower()
+        if not parsed.query:
+            return "../../guide/probability/"
+        if re.fullmatch(r"[0-9]+", kind) and re.fullmatch(r"[a-z0-9_]+", subkey):
+            slug = f"probability-{kind}-{subkey}"
+            if (SITE / "guide" / f"{slug}.html").is_file():
+                return f"../../guide/{slug}/"
+    return href
+
+
+def article(post_id, patch, routes):
     localized_images = patch.get("localized_images", {})
     md = MarkdownIt("commonmark", {"html": False}).enable("table")
     md.renderer.rules["text"] = lambda tokens, i, *_: re.sub(
         r"&lt;br\s*/?&gt;", "<br>", ESC(tokens[i].content), flags=re.I
     )
+    def render_link(tokens, i, options, env):
+        token = tokens[i]
+        href = token.attrGet("href")
+        if href:
+            token.attrSet("href", localized_link(href, routes))
+        return md.renderer.renderToken(tokens, i, options, env)
+
+    md.renderer.rules["link_open"] = render_link
     md.renderer.rules["table_open"] = lambda *_: '<div class="table-scroll" tabindex="0"><table>\n'
     md.renderer.rules["table_close"] = lambda *_: '</table></div>\n'
     tokens = md.parse((SOURCE / f"{post_id}.md").read_text(encoding="utf-8-sig"))
@@ -150,7 +193,7 @@ def checked_media(path):
         raise ValueError(f"Missing media: {path}")
 
 
-def build_section(section, label, entries):
+def build_section(section, label, entries, routes):
     if not entries:
         return
     cards = []
@@ -185,7 +228,7 @@ def build_section(section, label, entries):
             checked_media(post["cover"])
             if post["cover"] not in (set(localized.values()) | set(images.values())):
                 raise ValueError(f"Cover needs review for {post_id}")
-        body, toc = article(post_id, post)
+        body, toc = article(post_id, post, routes)
         title = ESC(post["title"])
         summary = ESC(post.get("summary", ""))
         source_link = f'<p><a href="{ESC(original)}">Оригинал на сайте игры ↗</a></p>'
@@ -206,10 +249,12 @@ def build_section(section, label, entries):
 
 
 def build(official, meta):
+    routes = {post_id: f"patches/{post_id}/" for post_id in official if post_id in meta["patches"]}
+    routes.update({post_id: f"{section}/{post_id}/" for section in SECTIONS for post_id in meta.get(section, {})})
     for section in SECTIONS:
         SITE_LINKS[section] = bool(meta.get(section))
     for section, label in SECTIONS.items():
-        build_section(section, label, meta.get(section, {}))
+        build_section(section, label, meta.get(section, {}), routes)
     patches = []
     for post_id, item in official.items():
         if not post_id.isascii() or not post_id.isdigit():
@@ -227,7 +272,7 @@ def build(official, meta):
                    f'<h1>{ESC(patch["title"])}</h1><p class="intro">{ESC(patch.get("summary", ""))}</p>'
                    f'<p><a href="{source}">Оригинал на сайте игры ↗</a></p>')
         if post_id in meta["patches"]:
-            content, toc = article(post_id, patch)
+            content, toc = article(post_id, patch, routes)
             if toc:
                 contents = (f'<aside aria-label="Содержание"><details open><summary>Содержание</summary>'
                             f'<ol>{toc}</ol></details></aside>')
