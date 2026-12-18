@@ -63,3 +63,6 @@ footer { margin-top: 3rem; padding: 1.6rem 0; color: var(--muted); border-top: 1
   aside, .story { grid-row: auto; grid-column: 1; }
   aside { position: static; max-height: 15rem; }
 }
+
+#events-other { margin-top: 2rem; }
+#events-other summary { margin-bottom: 1rem; cursor: pointer; color: var(--gold); }

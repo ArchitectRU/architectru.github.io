@@ -4,7 +4,8 @@ import argparse
 import html
 import json
 import re
-from datetime import date
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from pathlib import Path
 from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
@@ -193,10 +194,48 @@ def checked_media(path):
         raise ValueError(f"Missing media: {path}")
 
 
+def event_schedule(post):
+    def timestamp(key):
+        value = post.get(key)
+        if not value:
+            return None
+        parsed = datetime.fromisoformat(value)
+        if parsed.utcoffset() is None:
+            raise ValueError(f"{key} must include the official time zone: {value}")
+        return parsed
+
+    start, end = timestamp("starts_at"), timestamp("ends_at")
+    if start and end and start >= end:
+        raise ValueError(f"Event starts at or after its end: {post['title']}")
+    return start, end
+
+
+def event_status(start, end, now):
+    if end and now >= end:
+        return "Завершён"
+    if start and now < start:
+        return "Скоро"
+    return "Идёт" if end else "Срок не подтверждён"
+
+
+def event_metadata(start, end, now):
+    start_attr = f' data-event-start="{start.isoformat()}"' if start else ""
+    end_attr = f' data-event-end="{end.isoformat()}"' if end else ""
+    end_label = ""
+    if end:
+        display = end.astimezone(timezone(timedelta(hours=3)))
+        end_label = f' · До <time datetime="{end.isoformat()}">{display:%d.%m.%Y в %H:%M} МСК</time>'
+    status = event_status(start, end, now)
+    return (f'<p class="meta" data-event-schedule{start_attr}{end_attr}>'
+            f'<span data-event-status>{status}</span>{end_label}</p>')
+
+
 def build_section(section, label, entries, routes):
     if not entries:
         return
     cards = []
+    other_cards = []
+    now = datetime.now(timezone.utc)
     for post_id, post in sorted(entries.items(), key=lambda entry: (entry[1]["date"], entry[0]), reverse=True):
         if not post_id.isascii() or not post_id.isdigit():
             raise ValueError(f"Invalid post ID: {post_id}")
@@ -207,6 +246,10 @@ def build_section(section, label, entries, routes):
         if not re.fullmatch(source_pattern + post_id, original):
             raise ValueError(f"Invalid source URL for {post_id}: {original}")
         stamp = date.fromisoformat(post["date"]).strftime("%d.%m.%Y")
+        status = ""
+        if section == "events":
+            start, end = event_schedule(post)
+            status = event_metadata(start, end, now)
         reviewed = post["reviewed_images"]
         localized = post.get("localized_images", {})
         images = post.get("images", {})
@@ -236,15 +279,30 @@ def build_section(section, label, entries, routes):
                  f'<ol>{toc}</ol></details></aside>') if toc else ""
         article_html = (f'<main id="main" class="wrap article"><p><a href="../">← {label}</a></p>'
                         f'<p class="meta">{stamp}</p><h1>{title}</h1><p class="intro">{summary}</p>'
-                        f'{source_link}<div class="reading">{aside}<article class="story">{body}</article></div></main>')
+                        f'{status}{source_link}<div class="reading">{aside}<article class="story">{body}</article></div></main>')
         target = SITE / section / post_id / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(layout(post["title"], article_html, "../../"), encoding="utf-8")
         cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
-        cards.append(f'<article class="card"><a href="{post_id}/">{cover}<div><p class="meta">{stamp}</p>'
+        meta_line = status or f'<p class="meta">{stamp}</p>'
+        card_html = (f'<article class="card"><a href="{post_id}/">{cover}<div>{meta_line}'
                      f'<h2>{title}</h2><p>{summary}</p><span class="read">Читать →</span></div></a></article>')
-    archive = (f'<main id="main" class="wrap archive"><div class="heading"><h1>{label}</h1></div>'
-               f'<div class="cards">{"".join(cards)}</div></main>')
+        if section == "events" and event_status(start, end, now) != "Идёт":
+            other_cards.append(card_html)
+        else:
+            cards.append(card_html)
+    heading = "Актуальные ивенты" if section == "events" else label
+    archive = f'<main id="main" class="wrap archive"><div class="heading"><h1>{heading}</h1></div>'
+    if section == "events":
+        empty = " hidden" if cards else ""
+        others = "" if other_cards else " hidden"
+        archive += (f'<p id="events-empty"{empty}>Сейчас на сайте нет действующих ивентов с готовым переводом.</p>'
+                    f'<div class="cards" id="events-active">{"".join(cards)}</div>'
+                    f'<details id="events-other"{others}><summary>Завершённые и другие ивенты</summary>'
+                    f'<div class="cards" id="events-archive">{"".join(other_cards)}</div></details>')
+    else:
+        archive += f'<div class="cards">{"".join(cards)}</div>'
+    archive += "</main>"
     (SITE / section / "index.html").write_text(layout(label, archive, "../"), encoding="utf-8")
 
 
