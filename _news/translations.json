@@ -90,6 +90,23 @@
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       },
       "ends_at": "2027-01-06T02:59:00+08:00"
+    },
+    "7337": {
+      "title": "Миссии Арены",
+      "date": "2026-12-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7337",
+      "summary": "Участвуйте в матчах, победите на Арене и совершайте покупки в её магазине, чтобы получить золото, звёздную пыль и священные реликвии.",
+      "ends_at": "2027-01-06T02:59:00+08:00",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
