@@ -243,6 +243,22 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       }
+    },
+    "7305": {
+      "title": "Розыгрыш Hyper Boost",
+      "date": "2026-12-09",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7305",
+      "summary": "Билеты за охоту и пять категорий призов. До начала техработ 30 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
