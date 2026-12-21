@@ -307,6 +307,22 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
       }
+    },
+    "6360": {
+      "title": "Задания Рады",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6360",
+      "summary": "Четыре этапа заданий на развитие персонажа и снаряжения. Действует до отдельного объявления.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
