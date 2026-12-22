@@ -323,6 +323,24 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
       }
+    },
+    "6342": {
+      "title": "Пригласи друга",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6342",
+      "summary": "Приглашайте друзей и получайте награды за выполнение заданий.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-09-16T11:00:00+08:00",
+      "ends_at": "2026-12-30T02:59:00+08:00"
     }
   }
 }
