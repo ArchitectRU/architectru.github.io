@@ -342,5 +342,39 @@
       "starts_at": "2026-09-16T11:00:00+08:00",
       "ends_at": "2026-12-30T02:59:00+08:00"
     }
+  },
+  "news": {
+    "7377": {
+      "title": "Техработы 23 декабря",
+      "date": "2026-12-22",
+      "summary": "Все серверы будут недоступны с 02:00 до 05:00 МСК. Новый сезон Бездны, юбилейные и рождественские события.",
+      "source": "https://architectgb.drimage.com/en/news/notice/7377",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7378": {
+      "title": "Подбор серверов на Поле боя Бездны",
+      "date": "2026-12-22",
+      "summary": "Группы 4-го глобального сезона и Hyper Boost, правила и время появления боссов.",
+      "source": "https://architectgb.drimage.com/en/news/notice/7378",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
+    }
   }
 }
