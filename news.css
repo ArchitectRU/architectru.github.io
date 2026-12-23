@@ -80,4 +80,5 @@ footer { margin-top: 3rem; padding: 1.6rem 0; color: var(--muted); border-top: 1
 .event-status { padding: .12rem .45rem; border-radius: .3rem; background: #283c42; color: var(--text); white-space: nowrap; }
 .event-dates { color: var(--gold); }
 #events-active .event-status, #events-open .event-status { background: #24443a; color: #b7efd1; }
+.event-status[data-urgent], #events-active .event-status[data-urgent] { background: #573826; color: #ffce9d; }
 #events-archive .read { color: var(--muted); }

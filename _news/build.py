@@ -226,6 +226,8 @@ def event_metadata(post, start, end, now):
     status = event_status(start, end, now)
     if status == "Срок не подтверждён" and open_attr:
         status = "Идёт"
+    if status == "Идёт" and end and end - now <= timedelta(days=3):
+        status = "Скоро закончится"
     start_day = start.astimezone(moscow).date() if start else date.fromisoformat(post["date"])
     start_label = f'<time datetime="{start_day.isoformat()}">{start_day:%d.%m.%Y}</time>'
     if end:
@@ -233,8 +235,9 @@ def event_metadata(post, start, end, now):
         end_label = f'<time datetime="{end.isoformat()}">{display:%d.%m.%Y}, {display:%H:%M} МСК</time>'
     else:
         end_label = ESC(post.get("end_label", "До отдельного объявления"))
+    urgent_attr = ' data-urgent' if status == "Скоро закончится" else ""
     return (f'<p class="event-period" data-event-schedule{start_attr}{end_attr}{open_attr}>'
-            f'<span class="event-status" data-event-status>{status}</span>'
+            f'<span class="event-status" data-event-status{urgent_attr}>{status}</span>'
             f'<span class="event-dates">С {start_label} <span aria-hidden="true">→</span> {end_label}</span></p>')
 
 
@@ -296,18 +299,19 @@ def build_section(section, label, entries, routes):
         if section == "events" and post.get("duplicate_of"):
             continue
         cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
-        if section == "events" and post.get("card_cover"):
-            checked_media(post["card_cover"])
-            cover = f'<img src="../{ESC(post["card_cover"])}" alt="" width="1280" height="720" loading="lazy">'
         meta_line = status or f'<p class="meta">{stamp}</p>'
-        card_html = (f'<article class="card"><a href="{post_id}/">{cover}<div>{meta_line}'
+        published = date.fromisoformat(post["date"])
+        published_attr = f' data-event-published="{published.isoformat()}"' if section == "events" else ""
+        card_html = (f'<article class="card"{published_attr}><a href="{post_id}/">{cover}<div>{meta_line}'
                      f'<h2>{title}</h2><p>{summary}</p><span class="read">Читать →</span></div></a></article>')
         if section != "events":
             cards.append(card_html)
         elif start and now < start:
             scheduled_cards.append(card_html)
         elif end and now < end:
-            cards.append((end, card_html))
+            age = (now.astimezone(timezone(timedelta(hours=3))).date() - published).days
+            new = 0 <= age < 7
+            cards.append(((0, -published.toordinal(), end) if new else (1, 0, end), card_html))
         elif post.get("open_ended") and not end:
             ongoing.append(card_html)
         else:
