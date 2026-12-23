@@ -71,6 +71,23 @@
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/f314d3d7cb4e46989e5ba23ab365b5cc.png": "media/7319/08-ru.webp",
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/253f2cdfb50941a2ab590fbe9a700fb3.png": "media/7273/banner.jpg"
       }
+    },
+    "7376": {
+      "title": "Обновление 23 декабря",
+      "summary": "Барьер неизвестности, юбилейные билеты, новый сезон Бездны и рождественские события.",
+      "cover": "media/7273/banner.jpg",
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/1ce99244469644f2b92879dc5561a4fd.png": "media/7350/tickets-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/253f2cdfb50941a2ab590fbe9a700fb3.png": "media/7273/banner.jpg",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/dced43cc5a894b45b165f023de294d63.png": "media/7350/restore-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3007ece624fa4e66b983a948bd8cbf92.png": "media/7376/2-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/a4717b48b1944c66ad43d1dee7bdd311.png": "media/7376/3-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b08137c736ef4e8684510ad5dc4d3d39.png": "media/7376/4-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/cb60dae852ef47a18082a10281225365.png": "media/7376/5-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
     }
   },
   "events": {
@@ -518,6 +535,22 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7375": {
+      "title": "Новые товары 23 декабря",
+      "date": "2026-12-23",
+      "source": "https://architectgb.drimage.com/en/news/update/7375",
+      "summary": "Рождественская лавка, ежедневный магазин и набор за вход.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/253f2cdfb50941a2ab590fbe9a700fb3.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/253f2cdfb50941a2ab590fbe9a700fb3.png": "media/7273/banner.jpg"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
       }
     }
   }
