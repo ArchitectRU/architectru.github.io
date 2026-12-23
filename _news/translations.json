@@ -275,7 +275,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
-      }
+      },
+      "end_label": "До техработ 30.12.2026"
     },
     "7278": {
       "title": "Первые шаги авантюриста",
@@ -291,7 +292,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "7277": {
       "title": "Календарь вернувшегося авантюриста",
@@ -307,7 +309,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6361": {
       "title": "Награды за уровни",
@@ -323,7 +326,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6360": {
       "title": "Задания Рады",
@@ -339,7 +343,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6342": {
       "title": "Пригласи друга",
@@ -357,7 +362,8 @@
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
       },
       "starts_at": "2026-09-16T11:00:00+08:00",
-      "ends_at": "2026-12-30T02:59:00+08:00"
+      "ends_at": "2026-12-30T02:59:00+08:00",
+      "card_cover": "media/6352/invitations-ru.png"
     },
     "6359": {
       "title": "Освоение Заброшенных земель",
@@ -373,7 +379,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "7371": {
       "title": "Рождественский календарь",
@@ -409,7 +416,8 @@
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       },
       "starts_at": "2026-12-23T10:00:00+08:00",
-      "ends_at": "2027-01-06T06:59:00+08:00"
+      "ends_at": "2027-01-06T06:59:00+08:00",
+      "card_cover": "media/7376/2-ru.png"
     },
     "7373": {
       "title": "Рождественская лавка Golden Rappie",
@@ -479,7 +487,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6354": {
       "title": "Путь героя: летопись Преемника",
@@ -495,7 +504,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6351": {
       "title": "Совместные задания сервера",
@@ -511,7 +521,8 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true
     },
     "6346": {
       "title": "Совместные задания сервера — отдельное объявление",
@@ -527,7 +538,9 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/da59d14ee05c4b06a00ba23444d5e365.png": "media/7335/architect-logo.png"
-      }
+      },
+      "open_ended": true,
+      "duplicate_of": "6351"
     },
     "6352": {
       "title": "Пригласи друга — объявление со скриншотом",
@@ -547,7 +560,8 @@
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
       },
       "starts_at": "2026-09-16T11:00:00+08:00",
-      "ends_at": "2026-12-30T02:59:00+08:00"
+      "ends_at": "2026-12-30T02:59:00+08:00",
+      "duplicate_of": "6342"
     }
   },
   "news": {

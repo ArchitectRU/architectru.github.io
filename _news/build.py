@@ -218,16 +218,24 @@ def event_status(start, end, now):
     return "Идёт" if end else "Срок не подтверждён"
 
 
-def event_metadata(start, end, now):
+def event_metadata(post, start, end, now):
+    moscow = timezone(timedelta(hours=3))
     start_attr = f' data-event-start="{start.isoformat()}"' if start else ""
     end_attr = f' data-event-end="{end.isoformat()}"' if end else ""
-    end_label = ""
-    if end:
-        display = end.astimezone(timezone(timedelta(hours=3)))
-        end_label = f' · До <time datetime="{end.isoformat()}">{display:%d.%m.%Y в %H:%M} МСК</time>'
+    open_attr = ' data-event-open' if post.get("open_ended") else ""
     status = event_status(start, end, now)
-    return (f'<p class="meta" data-event-schedule{start_attr}{end_attr}>'
-            f'<span data-event-status>{status}</span>{end_label}</p>')
+    if status == "Срок не подтверждён" and open_attr:
+        status = "Идёт"
+    start_day = start.astimezone(moscow).date() if start else date.fromisoformat(post["date"])
+    start_label = f'<time datetime="{start_day.isoformat()}">{start_day:%d.%m.%Y}</time>'
+    if end:
+        display = end.astimezone(moscow)
+        end_label = f'<time datetime="{end.isoformat()}">{display:%d.%m.%Y}, {display:%H:%M} МСК</time>'
+    else:
+        end_label = ESC(post.get("end_label", "До отдельного объявления"))
+    return (f'<p class="event-period" data-event-schedule{start_attr}{end_attr}{open_attr}>'
+            f'<span class="event-status" data-event-status>{status}</span>'
+            f'<span class="event-dates">С {start_label} <span aria-hidden="true">→</span> {end_label}</span></p>')
 
 
 def build_section(section, label, entries, routes):
@@ -235,6 +243,8 @@ def build_section(section, label, entries, routes):
         return
     cards = []
     other_cards = []
+    ongoing = []
+    scheduled_cards = []
     now = datetime.now(timezone.utc)
     for post_id, post in sorted(entries.items(), key=lambda entry: (entry[1]["date"], entry[0]), reverse=True):
         if not post_id.isascii() or not post_id.isdigit():
@@ -249,7 +259,7 @@ def build_section(section, label, entries, routes):
         status = ""
         if section == "events":
             start, end = event_schedule(post)
-            status = event_metadata(start, end, now)
+            status = event_metadata(post, start, end, now)
         reviewed = post["reviewed_images"]
         localized = post.get("localized_images", {})
         images = post.get("images", {})
@@ -283,22 +293,39 @@ def build_section(section, label, entries, routes):
         target = SITE / section / post_id / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(layout(post["title"], article_html, "../../"), encoding="utf-8")
+        if section == "events" and post.get("duplicate_of"):
+            continue
         cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
+        if section == "events" and post.get("card_cover"):
+            checked_media(post["card_cover"])
+            cover = f'<img src="../{ESC(post["card_cover"])}" alt="" width="1280" height="720" loading="lazy">'
         meta_line = status or f'<p class="meta">{stamp}</p>'
         card_html = (f'<article class="card"><a href="{post_id}/">{cover}<div>{meta_line}'
                      f'<h2>{title}</h2><p>{summary}</p><span class="read">Читать →</span></div></a></article>')
-        if section == "events" and event_status(start, end, now) != "Идёт":
-            other_cards.append(card_html)
-        else:
+        if section != "events":
             cards.append(card_html)
-    heading = "Актуальные ивенты" if section == "events" else label
-    archive = f'<main id="main" class="wrap archive"><div class="heading"><h1>{heading}</h1></div>'
+        elif start and now < start:
+            scheduled_cards.append(card_html)
+        elif end and now < end:
+            cards.append((end, card_html))
+        elif post.get("open_ended") and not end:
+            ongoing.append(card_html)
+        else:
+            other_cards.append(card_html)
+    heading = "Ивенты" if section == "events" else label
+    page_class = " events-page" if section == "events" else ""
+    archive = f'<main id="main" class="wrap archive{page_class}"><div class="heading"><h1>{heading}</h1></div>'
     if section == "events":
         empty = " hidden" if cards else ""
+        upcoming = "" if scheduled_cards else " hidden"
+        active = "".join(card for _, card in sorted(cards, key=lambda item: item[0]))
+        open_hidden = "" if ongoing else " hidden"
         others = "" if other_cards else " hidden"
-        archive += (f'<p id="events-empty"{empty}>Сейчас на сайте нет действующих ивентов с готовым переводом.</p>'
-                    f'<div class="cards" id="events-active">{"".join(cards)}</div>'
-                    f'<details id="events-other"{others}><summary>Завершённые и другие ивенты</summary>'
+        archive += (f'<section><h2>Сейчас идут</h2><p id="events-empty"{empty}>Сейчас нет ивентов с фиксированной датой окончания.</p>'
+                    f'<div class="cards" id="events-active">{active}</div></section>'
+                    f'<section id="events-upcoming"{upcoming}><h2>Скоро</h2><div class="cards" id="events-scheduled">{"".join(scheduled_cards)}</div></section>'
+                    f'<section id="events-ongoing"{open_hidden}><h2>Без даты окончания</h2><div class="cards" id="events-open">{"".join(ongoing)}</div></section>'
+                    f'<details id="events-other"{others}><summary>Архив и события с неполным расписанием</summary>'
                     f'<div class="cards" id="events-archive">{"".join(other_cards)}</div></details>')
     else:
         archive += f'<div class="cards">{"".join(cards)}</div>'
@@ -317,7 +344,9 @@ def build(official, meta):
     for post_id, item in official.items():
         if not post_id.isascii() or not post_id.isdigit():
             raise ValueError(f"Некорректный ID патча: {post_id}")
-        localized = meta["patches"].get(post_id, {})
+        if post_id not in meta["patches"]:
+            continue
+        localized = meta["patches"][post_id]
         stamp = date.fromisoformat(item["date"])
         patches.append((post_id, {"title": f"Обновление от {stamp:%d.%m.%Y}", **localized,
                                   "date": stamp.strftime("%d.%m.%Y"), "sort": stamp,
@@ -329,22 +358,19 @@ def build(official, meta):
         heading = (f'<p><a href="../../">← Все патчи</a></p><p class="meta">{patch["date"]}</p>'
                    f'<h1>{ESC(patch["title"])}</h1><p class="intro">{ESC(patch.get("summary", ""))}</p>'
                    f'<p><a href="{source}">Оригинал на сайте игры ↗</a></p>')
-        if post_id in meta["patches"]:
-            content, toc = article(post_id, patch, routes)
-            if toc:
-                contents = (f'<aside aria-label="Содержание"><details open><summary>Содержание</summary>'
-                            f'<ol>{toc}</ol></details></aside>')
-            else:
-                contents = ""
-            heading += f'<div class="reading">{contents}<article class="story">{content}</article></div>'
+        content, toc = article(post_id, patch, routes)
+        if toc:
+            contents = (f'<aside aria-label="Содержание"><details open><summary>Содержание</summary>'
+                        f'<ol>{toc}</ol></details></aside>')
         else:
-            official_title = ESC(patch["official_title"])
-            heading += (f'<div class="pending"><p>Перевод пока не готов.</p>'
-                        f'<p><a href="{source}" lang="en">{official_title} ↗</a></p></div>')
+            contents = ""
+        heading += f'<div class="reading">{contents}<article class="story">{content}</article></div>'
         target = SITE / "patches" / post_id / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(layout(patch["title"], f'<main id="main" class="wrap article">{heading}</main>', "../../"), encoding="utf-8")
-        links.append(card(post_id, patch, post_id in meta["patches"]))
+        links.append(card(post_id, patch, True))
+    for post_id in official.keys() - meta["patches"].keys():
+        (SITE / "patches" / post_id / "index.html").unlink(missing_ok=True)
     index = ('<main id="main" class="wrap archive"><div class="heading"><h1>Обновления игры</h1></div>'
             f'<div class="cards">{"\n".join(links)}</div></main>')
     (SITE / "index.html").write_text(layout("Обновления игры", index), encoding="utf-8")

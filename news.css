@@ -66,3 +66,18 @@ footer { margin-top: 3rem; padding: 1.6rem 0; color: var(--muted); border-top: 1
 
 #events-other { margin-top: 2rem; }
 #events-other summary { margin-bottom: 1rem; cursor: pointer; color: var(--gold); }
+.events-page .heading { padding-bottom: .75rem; }
+.events-page section { margin-block: 1.75rem 2.5rem; }
+.events-page section > h2 { margin: 0 0 .85rem; font-size: 1.65rem; }
+.events-page .cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: .85rem; }
+.events-page .card:first-child { grid-column: auto; }
+.events-page .card a, .events-page .card:first-child a:has(img) { display: flex; flex-direction: column; align-items: stretch; }
+.events-page .card img { max-height: 10rem; object-position: center; }
+.events-page .card div { padding: 1rem 1.2rem; flex: 1; display: flex; flex-direction: column; }
+.events-page .card h2 { font-size: 1.45rem; overflow-wrap: anywhere; }
+.events-page .read { margin-top: auto; padding-top: .65rem; }
+.event-period { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .65rem; font-size: .88rem; font-variant-numeric: tabular-nums; }
+.event-status { padding: .12rem .45rem; border-radius: .3rem; background: #283c42; color: var(--text); white-space: nowrap; }
+.event-dates { color: var(--gold); }
+#events-active .event-status, #events-open .event-status { background: #24443a; color: #b7efd1; }
+#events-archive .read { color: var(--muted); }
