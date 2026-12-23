@@ -464,6 +464,90 @@
       },
       "starts_at": "2026-12-23T10:00:00+08:00",
       "ends_at": "2027-01-13T02:59:00+08:00"
+    },
+    "6357": {
+      "title": "Первые достижения сервера",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6357",
+      "summary": "Действует до отдельного объявления.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "6354": {
+      "title": "Путь героя: летопись Преемника",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6354",
+      "summary": "Действует до отдельного объявления.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "6351": {
+      "title": "Совместные задания сервера",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6351",
+      "summary": "Действует до отдельного объявления.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "6346": {
+      "title": "Совместные задания сервера — отдельное объявление",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6346",
+      "summary": "Действует до отдельного объявления.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/88b7e6298a3d4d48a26c786e2808252e.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/da59d14ee05c4b06a00ba23444d5e365.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/88b7e6298a3d4d48a26c786e2808252e.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/da59d14ee05c4b06a00ba23444d5e365.png": "media/7335/architect-logo.png"
+      }
+    },
+    "6352": {
+      "title": "Пригласи друга — объявление со скриншотом",
+      "date": "2026-09-16",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/6352",
+      "summary": "Приглашайте друзей и получайте награды за выполнение заданий.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/ba99daef054c4e7f93923cfe42a17ce4.jpg"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/ba99daef054c4e7f93923cfe42a17ce4.jpg": "media/6352/invitations-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/c25dc28e79b5410fb3bf7e4e6be9731c.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-09-16T11:00:00+08:00",
+      "ends_at": "2026-12-30T02:59:00+08:00"
     }
   },
   "news": {
@@ -551,6 +635,102 @@
       },
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7380": {
+      "title": "Ограничения аккаунтов · 22 декабря",
+      "date": "2026-12-22",
+      "source": "https://architectgb.drimage.com/en/news/notice/7380",
+      "summary": "Издатель сообщил об ограничениях для 898 аккаунтов за 22 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7369": {
+      "title": "Ограничения аккаунтов · 21 декабря",
+      "date": "2026-12-21",
+      "source": "https://architectgb.drimage.com/en/news/notice/7369",
+      "summary": "Издатель сообщил об ограничениях для 1 739 аккаунтов за 19–21 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7357": {
+      "title": "Ограничения аккаунтов · 18 декабря",
+      "date": "2026-12-18",
+      "source": "https://architectgb.drimage.com/en/news/notice/7357",
+      "summary": "Издатель сообщил об ограничениях для 1 734 аккаунтов за 18 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7354": {
+      "title": "Ограничения аккаунтов · 17 декабря",
+      "date": "2026-12-17",
+      "source": "https://architectgb.drimage.com/en/news/notice/7354",
+      "summary": "Издатель сообщил об ограничениях для 2 450 аккаунтов за 17 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7351": {
+      "title": "Ограничения аккаунтов · 16 декабря",
+      "date": "2026-12-16",
+      "source": "https://architectgb.drimage.com/en/news/notice/7351",
+      "summary": "Издатель сообщил об ограничениях для 3 063 аккаунтов за 16 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7368": {
+      "title": "Как DRIMAGE обрабатывает данные",
+      "date": "2026-12-21",
+      "summary": "Новая редакция действует с 21 декабря.",
+      "source": "https://architectgb.drimage.com/en/news/notice/7368",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       }
     }
   }
