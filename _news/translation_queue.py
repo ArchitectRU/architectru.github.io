@@ -78,6 +78,11 @@ def report():
             pending = [post for post_id, post in posts.items() if post_id not in ready]
             lines.extend([f"## {heading}", "",
                           f"Проверено: {len(posts)}. В очереди: {len(pending)}.", ""])
+            if heading.startswith("Ивенты") and pending:
+                lines.extend([
+                    "Для публикации перенесите подтверждённые сроки из оригинала в `starts_at` и `ends_at` с часовым поясом.",
+                    "Если событие бессрочное, укажите `open_ended: true`. Обложку из игровых артов подберёт сборка.", "",
+                ])
             for path, title, images in pool.map(review_entry, pending):
                 label = title.replace("[", "\\[").replace("]", "\\]").replace("\n", " ")
                 lines.append(f"- [{label}]({BASE}{path}) · изображений в статье: {len(images)}")

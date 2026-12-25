@@ -194,6 +194,45 @@ def checked_media(path):
         raise ValueError(f"Missing media: {path}")
 
 
+EVENT_CARD_ART = {
+    "raffle": "7381", "winter": "7371", "exchange": "7373", "attendance": "7386",
+    "arena": "7337", "tower": "7335", "hunt": "7267", "craft": "7336",
+    "clan": "7374", "mission": "7300", "general": "7277",
+}
+EVENT_CARD_THEMES = (
+    ("raffle", r"розыгрыш|лотере|raffle|gift draw"),
+    ("arena", r"арен|arena|поле боя|battleground"),
+    ("tower", r"башн\w* гигант|tower of giants|giants. tower"),
+    ("exchange", r"обмен|лавк|магазин|exchange|wagon|shop"),
+    ("winter", r"рождеств|снеж|зимн|christmas|snow|winter"),
+    ("attendance", r"за вход|календар|attendance|log[ -]?in|check[ -]?in"),
+    ("craft", r"кузне|изготовлен|крафт|craft|smith"),
+    ("clan", r"клан|гильди|clan|guild"),
+    ("hunt", r"охот|зачистк|монстр|hunt|monster"),
+    ("mission", r"задани|мисси|mission|quest"),
+)
+
+
+def event_card_cover(post_id, post):
+    custom = f"media/event-cards/{post_id}.webp"
+    if (SITE / custom).is_file():
+        return custom
+    theme = post.get("card_theme")
+    if theme is None:
+        for field in ("title", "summary"):
+            title = post.get(field, "").casefold()
+            theme = next((name for name, pattern in EVENT_CARD_THEMES
+                          if re.search(pattern, title)), None)
+            if theme:
+                break
+    theme = theme or "general"
+    if theme not in EVENT_CARD_ART:
+        raise ValueError(f"Unknown card_theme for {post_id}: {theme}")
+    cover = f"media/event-cards/{EVENT_CARD_ART[theme]}.webp"
+    checked_media(cover)
+    return cover
+
+
 def event_schedule(post):
     def timestamp(key):
         value = post.get(key)
@@ -299,8 +338,8 @@ def build_section(section, label, entries, routes):
         if section == "events" and post.get("duplicate_of"):
             continue
         cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
-        event_cover = f"media/event-cards/{post_id}.webp"
-        if section == "events" and (SITE / event_cover).is_file():
+        if section == "events":
+            event_cover = event_card_cover(post_id, post)
             cover = f'<img src="../{event_cover}" alt="" loading="lazy" decoding="async">'
         meta_line = status or f'<p class="meta">{stamp}</p>'
         published = date.fromisoformat(post["date"])
