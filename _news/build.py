@@ -280,6 +280,57 @@ def event_metadata(post, start, end, now):
             f'<span class="event-dates">С {start_label} <span aria-hidden="true">→</span> {end_label}</span></p>')
 
 
+NEWS_CARD_THEMES = (
+    (r"ограничени.{0,15}аккаунт|обрабатывает данные|политик.{0,15}конфиденциальност", "Объявление", "7277"),
+    (r"mycard|оплат", "Оплата", "6361"),
+    (r"пол[ея] боя бездны|бездна|бездны", "Поле боя Бездны", "7372"),
+    (r"техработ|техобслуживан|обновление сервер", "Техработы", "6354"),
+    (r"товары|магазин|лавка", "Магазин", "7373"),
+    (r"билет|восстановлен|100 дням", "Награды", "7374"),
+)
+FEATURED_NEWS = {"Поле боя Бездны", "Магазин", "Награды"}
+
+
+def news_card(post_id, post, category, art, style):
+    image = ""
+    if style != "notice":
+        dedicated = f"media/news-cards/{post_id}.webp"
+        cover = dedicated if (SITE / dedicated).is_file() else f"media/event-cards/{art}.webp"
+        checked_media(cover)
+        loading = ' loading="lazy"' if style == "row" else ""
+        image = f'<img src="../{cover}" alt="" decoding="async"{loading}>'
+    heading = "h2" if style == "main-story" else "h3"
+    published = date.fromisoformat(post["date"])
+    return (f'<article class="{style}"><a href="{post_id}/">{image}<div class="copy">'
+            f'<p class="meta"><span>{category}</span><time datetime="{published.isoformat()}">{published:%d.%m.%Y}</time></p>'
+            f'<{heading}>{ESC(post["title"])}</{heading}>'
+            f'<p class="summary">{ESC(post.get("summary", ""))}</p></div></a></article>')
+
+
+def news_archive(cards):
+    featured, regular, notices = [], [], []
+    for post_id, post in cards:
+        title = post["title"].casefold()
+        category, art = next(((label, asset) for pattern, label, asset in NEWS_CARD_THEMES
+                              if re.search(pattern, title)), ("Новость", "7277"))
+        if category == "Объявление":
+            notices.append(news_card(post_id, post, category, art, "notice"))
+        elif category in FEATURED_NEWS and len(featured) < 3:
+            style = "side-story" if featured else "main-story"
+            featured.append(news_card(post_id, post, category, art, style))
+        else:
+            regular.append(news_card(post_id, post, category, art, "row"))
+    sections = []
+    if featured:
+        side = f'<div class="lead-side">{"".join(featured[1:])}</div>' if len(featured) > 1 else ""
+        sections.append(f'<div class="lead">{featured[0]}{side}</div>')
+    if regular:
+        sections.append(f'<section class="feed"><h2>Последние новости</h2>{"".join(regular)}</section>')
+    if notices:
+        sections.append(f'<details><summary>Объявления издателя ({len(notices)})</summary>{"".join(notices)}</details>')
+    return "".join(sections)
+
+
 def build_section(section, label, entries, routes):
     if not entries:
         return
@@ -347,7 +398,7 @@ def build_section(section, label, entries, routes):
         card_html = (f'<article class="card"{published_attr}><a href="{post_id}/">{cover}<div>{meta_line}'
                      f'<h2>{title}</h2><p>{summary}</p><span class="read">Читать →</span></div></a></article>')
         if section != "events":
-            cards.append(card_html)
+            cards.append((post_id, post))
         elif start and now < start:
             scheduled_cards.append(card_html)
         elif end and now < end:
@@ -359,7 +410,7 @@ def build_section(section, label, entries, routes):
         else:
             other_cards.append(card_html)
     heading = "Ивенты" if section == "events" else label
-    page_class = " events-page" if section == "events" else ""
+    page_class = " events-page" if section == "events" else " news-page"
     archive = f'<main id="main" class="wrap archive{page_class}"><div class="heading"><h1>{heading}</h1></div>'
     if section == "events":
         empty = " hidden" if cards else ""
@@ -376,7 +427,7 @@ def build_section(section, label, entries, routes):
                     f'<details id="events-other"{others}><summary>Архив и события с неполным расписанием</summary>'
                     f'<div class="cards" id="events-archive">{"".join(other_cards)}</div></details>')
     else:
-        archive += f'<div class="cards">{"".join(cards)}</div>'
+        archive += news_archive(cards)
     archive += "</main>"
     (SITE / section / "index.html").write_text(layout(label, archive, "../"), encoding="utf-8")
 
