@@ -26,6 +26,21 @@ def canonical(html, route, head_start=""):
     return html.replace("<head>", f'<head>{head_start}<link rel="canonical" href="{SITE}{route}">', 1)
 
 
+def guide_navigation(homepage):
+    header = re.search(r"<header>(.*?)</header>", homepage, re.S)[1]
+
+    def site_href(match):
+        url = match["url"]
+        if url.startswith(("https://", "/")):
+            return match[0]
+        if url == "guide/":
+            return 'href="/guide/" aria-current="true"'
+        return f'href="/{url.removeprefix("./")}"'
+
+    links = GUIDE_LINK.sub(site_href, header)
+    return f'<div class="guide-site-header" role="banner">{links}</div>'
+
+
 def stage(output, legacy):
     output.mkdir()
     for name in ("index.html", "news.css", "site.js", ".nojekyll"):
@@ -39,6 +54,7 @@ def stage(output, legacy):
             copytree(section, output / section)
             translated_pages.extend((output / section).rglob("index.html"))
 
+    guide_header = "" if legacy else guide_navigation((output / "index.html").read_text(encoding="utf-8"))
     guides = output / "guide"
     filenames = sorted(path for path in guides.glob("*.html") if path.name != "index.html")
     guide_links = {path.name: path.stem.removeprefix("guide-") + "/" for path in filenames}
@@ -69,7 +85,8 @@ def stage(output, legacy):
 
             html = GUIDE_LINK.sub(replace_guide_link, html)
             html = GUIDE_TAB.sub(replace_guide_link, html)
-            head_start = '<script defer src="/site.js"></script>'
+            head_start = '<link rel="stylesheet" href="/guide/site-nav.css"><script defer src="/site.js"></script>'
+            html = html.replace("<body>", f"<body>{guide_header}", 1)
             if path.name in guide_links:
                 head_start = '<base href="../">' + head_start
                 redirect(path, route)
