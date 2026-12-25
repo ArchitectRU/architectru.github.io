@@ -299,6 +299,9 @@ def build_section(section, label, entries, routes):
         if section == "events" and post.get("duplicate_of"):
             continue
         cover = f'<img src="../{ESC(post["cover"])}" alt="" width="1280" height="720">' if post.get("cover") else ""
+        event_cover = f"media/event-cards/{post_id}.webp"
+        if section == "events" and (SITE / event_cover).is_file():
+            cover = f'<img src="../{event_cover}" alt="" loading="lazy" decoding="async">'
         meta_line = status or f'<p class="meta">{stamp}</p>'
         published = date.fromisoformat(post["date"])
         published_attr = f' data-event-published="{published.isoformat()}"' if section == "events" else ""
@@ -325,9 +328,11 @@ def build_section(section, label, entries, routes):
         active = "".join(card for _, card in sorted(cards, key=lambda item: item[0]))
         open_hidden = "" if ongoing else " hidden"
         others = "" if other_cards else " hidden"
-        archive += (f'<section><h2>Сейчас идут</h2><p id="events-empty"{empty}>Сейчас нет ивентов с фиксированной датой окончания.</p>'
+        archive += (f'<section id="events-upcoming"{upcoming}><h2>Предстоящие</h2><div class="cards" id="events-scheduled">{"".join(scheduled_cards)}</div></section>'
+                    f'<section id="events-new-section" hidden><h2>Новые</h2><div class="cards" id="events-new"></div></section>'
+                    f'<section id="events-ending-section" hidden><h2>Скоро закончатся</h2><div class="cards" id="events-ending"></div></section>'
+                    f'<section><h2>Также идут</h2><p id="events-empty"{empty}>Сейчас нет ивентов с фиксированной датой окончания.</p>'
                     f'<div class="cards" id="events-active">{active}</div></section>'
-                    f'<section id="events-upcoming"{upcoming}><h2>Скоро</h2><div class="cards" id="events-scheduled">{"".join(scheduled_cards)}</div></section>'
                     f'<section id="events-ongoing"{open_hidden}><h2>Без даты окончания</h2><div class="cards" id="events-open">{"".join(ongoing)}</div></section>'
                     f'<details id="events-other"{others}><summary>Архив и события с неполным расписанием</summary>'
                     f'<div class="cards" id="events-archive">{"".join(other_cards)}</div></details>')
