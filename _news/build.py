@@ -283,6 +283,7 @@ def event_metadata(post, start, end, now):
 NEWS_CARD_THEMES = (
     (r"ограничени.{0,15}аккаунт|обрабатывает данные|политик.{0,15}конфиденциальност", "Объявление", "7277"),
     (r"mycard|оплат", "Оплата", "6361"),
+    (r"подбор серверов.*бездны", "Поле боя Бездны", "7267"),
     (r"пол[ея] боя бездны|бездна|бездны", "Поле боя Бездны", "7372"),
     (r"техработ|техобслуживан|обновление сервер", "Техработы", "6354"),
     (r"товары|магазин|лавка", "Магазин", "7373"),
@@ -295,10 +296,18 @@ def news_card(post_id, post, category, art, style):
     image = ""
     if style != "notice":
         dedicated = f"media/news-cards/{post_id}.webp"
-        cover = dedicated if (SITE / dedicated).is_file() else f"media/event-cards/{art}.webp"
-        checked_media(cover)
-        loading = ' loading="lazy"' if style == "row" else ""
-        image = f'<img src="../{cover}" alt="" decoding="async"{loading}>'
+        high_priority = ' fetchpriority="high"' if style == "main-story" else ""
+        loading = ' loading="lazy" decoding="async"' if style == "row" else ""
+        if (SITE / dedicated).is_file():
+            image = f'<img src="../{dedicated}" alt=""{loading}{high_priority}>'
+        else:
+            small = f"media/news-cards/theme/{art}-640.webp"
+            large = f"media/news-cards/theme/{art}-1120.webp"
+            checked_media(small)
+            checked_media(large)
+            sizes = "(max-width: 720px) 100vw, 680px" if style == "main-story" else "420px"
+            image = (f'<img src="../{small}" srcset="../{small} 640w, ../{large} 1120w"'
+                     f' sizes="{sizes}" alt=""{loading}{high_priority}>')
     heading = "h2" if style == "main-story" else "h3"
     published = date.fromisoformat(post["date"])
     return (f'<article class="{style}"><a href="{post_id}/">{image}<div class="copy">'
