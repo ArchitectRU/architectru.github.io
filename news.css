@@ -1,3 +1,5 @@
+@import url("site-nav.css");
+
 * { box-sizing: border-box; }
 :root { color-scheme: dark; --bg: #10191c; --panel: #18262b; --text: #f0eee3; --muted: #b4c1bf; --line: #36474b; --gold: #f6cd8d; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 system-ui, sans-serif; }
@@ -6,12 +8,6 @@ a:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline: 2px 
 .skip { position: absolute; transform: translateY(-180%); background: var(--bg); padding: .5rem; }
 .skip:focus { transform: none; z-index: 3; }
 .wrap { width: min(1120px, calc(100% - 36px)); margin-inline: auto; }
-header { background: #10191c; border-bottom: 1px solid var(--line); }
-.bar, nav { display: flex; align-items: center; justify-content: space-between; gap: .9rem; flex-wrap: wrap; }
-.bar { padding-block: 1rem; }
-nav a { color: var(--muted); }
-.brand { color: var(--text); font-weight: 800; letter-spacing: .14em; text-decoration: none; }
-.brand span { color: var(--gold); margin-inline-start: .45rem; }
 h1, h2 { font-family: Georgia, serif; line-height: 1.12; }
 h1 { font-size: clamp(2.5rem, 7vw, 5rem); margin: .2em 0; text-wrap: balance; }
 .heading { padding: clamp(2rem, 7vw, 5rem) 0 1.8rem; }

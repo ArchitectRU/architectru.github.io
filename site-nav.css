@@ -1,0 +1,38 @@
+/* Shared Architect RU navigation, including the guide. */
+:is(header, .guide-site-header) {
+  background: #10191c;
+  border-bottom: 1px solid #36474b;
+  color: #f0eee3;
+  font: 16px/1.65 system-ui, sans-serif;
+}
+:is(header, .guide-site-header) :is(.bar, nav) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .9rem;
+}
+:is(header, .guide-site-header) > .bar {
+  box-sizing: border-box;
+  width: min(1120px, calc(100% - 36px));
+  min-width: 0;
+  margin: 0 auto;
+  padding: 1rem 0;
+  background: transparent;
+}
+:is(header, .guide-site-header) :is(.brand, nav, nav a) { margin: 0; padding: 0; }
+:is(header, .guide-site-header) nav a {
+  color: #b4c1bf;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+:is(header, .guide-site-header) .brand {
+  color: #f0eee3;
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-decoration: none;
+}
+:is(header, .guide-site-header) .brand span { color: #f6cd8d; margin-inline-start: .45rem; }
+:is(header, .guide-site-header) a:focus-visible { outline: 2px solid #f6cd8d; outline-offset: 4px; }

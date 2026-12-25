@@ -37,13 +37,13 @@ def guide_navigation(homepage):
             return 'href="/guide/" aria-current="true"'
         return f'href="/{url.removeprefix("./")}"'
 
-    links = GUIDE_LINK.sub(site_href, header)
+    links = GUIDE_LINK.sub(site_href, header).replace('class="wrap bar"', 'class="bar"', 1)
     return f'<div class="guide-site-header" role="banner">{links}</div>'
 
 
 def stage(output, legacy):
     output.mkdir()
-    for name in ("index.html", "news.css", "site.js", ".nojekyll"):
+    for name in ("index.html", "news.css", "site-nav.css", "site.js", ".nojekyll"):
         copy2(name, output / name)
     for name in ("patches", "coupons", "media", "guide", "img"):
         copytree(name, output / name)
@@ -85,7 +85,7 @@ def stage(output, legacy):
 
             html = GUIDE_LINK.sub(replace_guide_link, html)
             html = GUIDE_TAB.sub(replace_guide_link, html)
-            head_start = '<link rel="stylesheet" href="/guide/site-nav.css"><script defer src="/site.js"></script>'
+            head_start = '<link rel="stylesheet" href="/site-nav.css"><script defer src="/site.js"></script>'
             html = html.replace("<body>", f"<body>{guide_header}", 1)
             if path.name in guide_links:
                 head_start = '<base href="../">' + head_start
