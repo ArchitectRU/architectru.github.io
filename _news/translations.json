@@ -826,6 +826,22 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
       }
+    },
+    "7394": {
+      "title": "Ограничения аккаунтов · 25–28 декабря",
+      "date": "2026-12-28",
+      "source": "https://architectgb.drimage.com/en/news/notice/7394",
+      "summary": "Издатель сообщил об ограничениях для 2 325 аккаунтов за 25–28 декабря.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
