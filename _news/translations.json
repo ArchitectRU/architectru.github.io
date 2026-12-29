@@ -842,6 +842,38 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
       }
+    },
+    "7401": {
+      "title": "Техработы 30 декабря",
+      "date": "2026-12-29",
+      "summary": "Все серверы отключат с 02:00 до 05:00 МСК. Начнутся новый сезон Разлома, смена класса и новогодние ивенты.",
+      "source": "https://architectgb.drimage.com/en/news/notice/7401",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
+    },
+    "7403": {
+      "title": "Ограничения аккаунтов · 29 декабря",
+      "date": "2026-12-29",
+      "source": "https://architectgb.drimage.com/en/news/notice/7403",
+      "summary": "Издатель сообщил об ограничениях для 3 509 аккаунтов.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f4ac2072bd5b4bc2bcd3986729424be0.png": "media/7377/announcements-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/0f02e80fa06641418830c69f2acd321c.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
