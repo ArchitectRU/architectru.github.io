@@ -1014,6 +1014,32 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       }
+    },
+    "7399": {
+      "title": "Смена класса с 30 декабря",
+      "date": "2026-12-30",
+      "summary": "Как сменить класс с 45-го уровня, что сохранится и сколько монет понадобится для обмена снаряжения.",
+      "source": "https://architectgb.drimage.com/en/news/notice/7399",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3340a3c33bd64e72b3d7e0f6215b47d6.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3c779e7fb2ac4f1b851ac95b93826d04.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/76d2a3f8c2c34ddeaa7a2ea316cff038.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/7fe53dbdb9ba4f0e8d69489e95b17cbf.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f8e974cd54c24ef8b436bb71bffa0a05.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/b76ff2b84bb34fac9e6f274259597bd1.png": "media/7377/announcements-ru.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3c779e7fb2ac4f1b851ac95b93826d04.png": "media/7399/3c77.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/7fe53dbdb9ba4f0e8d69489e95b17cbf.png": "media/7399/7fe5.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3340a3c33bd64e72b3d7e0f6215b47d6.png": "media/7399/3340.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/76d2a3f8c2c34ddeaa7a2ea316cff038.png": "media/7399/76d2.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/f8e974cd54c24ef8b436bb71bffa0a05.png": "media/7399/f8e9.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
     }
   }
 }
