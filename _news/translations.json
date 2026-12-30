@@ -590,6 +590,102 @@
       },
       "starts_at": "2026-12-25T09:00:00+08:00",
       "ends_at": "2027-01-02T09:00:00+08:00"
+    },
+    "7395": {
+      "title": "Новогодний календарь входа 2027",
+      "date": "2026-12-30",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7395",
+      "summary": "За 14 дней входа можно получить 180 билетов удачи, миллион золота и предметы для призыва.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-12-30T10:00:00+08:00",
+      "ends_at": "2027-01-13T02:59:00+08:00",
+      "card_theme": "attendance"
+    },
+    "7396": {
+      "title": "Новогодний розыгрыш и охота за билетами",
+      "date": "2026-12-30",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7396",
+      "summary": "До 50 билетов в день за охоту. Главный приз — сундук призыва питомца 4★.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-12-30T10:00:00+08:00",
+      "ends_at": "2027-01-20T02:59:00+08:00",
+      "card_theme": "raffle"
+    },
+    "7397": {
+      "title": "Задания с новогодними билетами удачи",
+      "date": "2026-12-30",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7397",
+      "summary": "Потратьте от 100 до 900 билетов в розыгрыше, чтобы получить пять дополнительных наград.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-12-30T10:00:00+08:00",
+      "ends_at": "2027-01-20T02:59:00+08:00",
+      "card_theme": "mission"
+    },
+    "7398": {
+      "title": "Рейд на Махашкуда",
+      "date": "2026-12-30",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7398",
+      "summary": "Потратьте печати Разлома в новом сезоне и получите награды за девять походов.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-12-30T10:00:00+08:00",
+      "ends_at": "2027-01-20T02:59:00+08:00",
+      "card_theme": "hunt"
+    },
+    "7400": {
+      "title": "Розыгрыш удачи на серверах Hyper Boost",
+      "date": "2026-12-30",
+      "source": "https://architectgb.drimage.com/en/event/event/ing/view/7400",
+      "summary": "До 20 билетов за охоту в день. Запас призов обновляется каждые три дня.",
+      "reviewed_images": [
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png"
+      ],
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/42c4d0d94e504fa9a137b2b5266bc32f.png": "media/7335/event-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      },
+      "starts_at": "2026-12-30T10:00:00+08:00",
+      "card_theme": "tower",
+      "end_label": "До техработ 20 января 2027 года",
+      "archive_after": "2027-01-21T00:00:00+08:00"
     }
   },
   "news": {

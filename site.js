@@ -52,6 +52,7 @@ if (eventPeriods.length) {
       if (!dates.title) dates.title = dates.textContent;
       const dateLabel = dates.title;
       if (status === "Скоро") dates.textContent = "Начнётся через " + remaining(starts - now);
+      else if (status === "Идёт" && period.dataset.eventEndLabel) dates.textContent = period.dataset.eventEndLabel;
       else if (status === "Идёт" && Number.isFinite(ends)) dates.textContent = "Осталось " + remaining(ends - now);
       else dates.textContent = period.hasAttribute("data-event-open") ? "До отдельного объявления" : dateLabel;
       period.classList.add("event-countdown");

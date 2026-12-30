@@ -243,7 +243,7 @@ def event_schedule(post):
             raise ValueError(f"{key} must include the official time zone: {value}")
         return parsed
 
-    start, end = timestamp("starts_at"), timestamp("ends_at")
+    start, end = timestamp("starts_at"), timestamp("ends_at") or timestamp("archive_after")
     if start and end and start >= end:
         raise ValueError(f"Event starts at or after its end: {post['title']}")
     return start, end
@@ -269,7 +269,10 @@ def event_metadata(post, start, end, now):
         status = "Скоро закончится"
     start_day = start.astimezone(moscow).date() if start else date.fromisoformat(post["date"])
     start_label = f'<time datetime="{start_day.isoformat()}">{start_day:%d.%m.%Y}</time>'
-    if end:
+    if post.get("archive_after") and not post.get("ends_at"):
+        end_label = ESC(post["end_label"])
+        end_attr += f' data-event-end-label="{end_label}"'
+    elif end:
         display = end.astimezone(moscow)
         end_label = f'<time datetime="{end.isoformat()}">{display:%d.%m.%Y}, {display:%H:%M} МСК</time>'
     else:
