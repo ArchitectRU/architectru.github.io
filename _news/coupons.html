@@ -1,6 +1,6 @@
 <main id="main" class="wrap article">
   <h1>Промокоды</h1>
-  <p class="meta">Сверено с официальным сайтом 30.12.2026</p>
+  <p class="meta">Сверено с официальным сайтом 31.12.2026</p>
   <div class="coupon-toolbar">
     <a class="coupon-button" href="https://architectgb.drimage.com/en/main">Официальный сайт игры ↗</a>
     <a href="https://architectgb.drimage.com/en/news/notice/7275">Официальное объявление ↗</a>
@@ -43,6 +43,7 @@
   function showCurrentCodes() {
     const expired = Date.now() >= expiresAt;
     list.hidden = expired;
+    if (expired) document.getElementById("copy-status").textContent = "";
     document.getElementById("coupon-deadline").hidden = expired;
     document.getElementById("coupon-expired").hidden = !expired;
   }
