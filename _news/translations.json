@@ -88,6 +88,18 @@
       "images": {
         "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
       }
+    },
+    "7402": {
+      "title": "Обновление 30 декабря",
+      "summary": "Махашкуд в Разломе, смена класса, новые этапы Великого вторжения и новогодние события.",
+      "cover": "media/7402/rift-ru.png",
+      "localized_images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/253f2cdfb50941a2ab590fbe9a700fb3.png": "media/7273/banner.jpg",
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/3a6b63ae14db4955a62a89c6e64291db.png": "media/7402/rift-ru.png"
+      },
+      "images": {
+        "https://d1blk5vyk1w9fz.cloudfront.net/editor/307fe6ecee834cb89f0f462a08bb77c2.png": "media/7335/architect-logo.png"
+      }
     }
   },
   "events": {
